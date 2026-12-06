@@ -77,7 +77,7 @@ const ogImageURL = new URL(image, Astro.site?.href).href;
   <!-- Google tag (gtag.js) -->
   {config.ga && (
     <>
-      <script src={'https://www.googletagmanager.com/gtag/js?id=' + config.ga}></script>
+      <script is:inline async src={'https://www.googletagmanager.com/gtag/js?id=' + config.ga}></script>
       <script define:vars={{ ga: config.ga }}>
         window.dataLayer = window.dataLayer || [];
         function gtag() {
