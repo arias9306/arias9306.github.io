@@ -1,17 +1,13 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
 import PostTitle from '../../components/PostTitle.astro';
 import BlogFooter from '../../components/BlogFooter.astro';
 import { getCollectionByName } from '../../utils/getCollectionByName';
 import { sortPostsByDate } from '../../utils/sortPostsByDate';
-import Donate from '../../components/Donate.astro';
-import { donate } from '../../consts';
 
 export async function getStaticPaths() {
-  const blogEntries = (await getCollection('blog')).filter(({ data }) => {
-    return import.meta.env.PROD ? !data.draft : true;
-  });
+  const blogEntries = await getCollectionByName('blog');
   return blogEntries.map((entry) => ({
     params: { slug: entry.id },
     props: { entry },
@@ -28,12 +24,9 @@ interface Props {
       tags: string[];
       category: string;
       sticky: number;
-      mathjax: boolean;
       mermaid: boolean;
       draft: boolean;
       toc: boolean;
-      donate: boolean;
-      comment: boolean;
     };
     body: string;
     filePath: string;
@@ -97,6 +90,5 @@ if (sortPosts[currentPostIndex + 1]) {
       )}
     </div>
     <BlogFooter title={entry.data.title} url={entry.collection + '/' + entry.id} date={entry.data.date} />
-    {donate.enable && entry.data.donate && <Donate />}
   </div>
 </BlogPost>

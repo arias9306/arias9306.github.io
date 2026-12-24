@@ -1,12 +1,4 @@
-import _ from 'lodash';
-export const dealLabel = (label) => {
-  if (_.isEmpty(label)) {
-    return [];
-  } else if (_.isString(label)) {
-    let arr = label.split(',');
-    return [...arr];
-  } else if (_.isArray(label)) {
-    return [...label];
-  }
-  return [];
+export const dealLabel = (label?: string | string[] | null): string[] => {
+  if (!label) return [];
+  return Array.isArray(label) ? label : label.split(',');
 };

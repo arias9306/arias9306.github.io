@@ -1,11 +1,13 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import { renderOgPng } from '../../lib/ogImage';
 import { formatDate } from '../../utils/formatDate';
 import { site } from '../../consts';
+import { dealLabel } from '../../utils/dealLabel';
+import { getCollectionByName } from '../../utils/getCollectionByName';
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const posts = (await getCollection('blog')).filter(({ data }) => (import.meta.env.PROD ? !data.draft : true));
+  const posts = await getCollectionByName('blog');
   return posts.map((entry) => ({
     params: { slug: entry.id },
     props: { entry },
@@ -28,16 +30,11 @@ export const GET: APIRoute = async ({ props }) => {
   const { remarkPluginFrontmatter } = await render(entry as never);
   const readingMinutes = Math.ceil(remarkPluginFrontmatter?.readingTime?.minutes ?? 0);
 
-  const toArray = (value?: string[] | string | null): string[] => {
-    if (!value) return [];
-    return Array.isArray(value) ? value : value.split(',');
-  };
-
   const png = await renderOgPng({
     title: entry.data.title,
     description: entry.data.description,
-    category: toArray(entry.data.category)[0],
-    tags: toArray(entry.data.tags),
+    category: dealLabel(entry.data.category)[0],
+    tags: dealLabel(entry.data.tags),
     siteName: site.title,
     author: site.author,
     dateLabel: formatDate(entry.data.date),

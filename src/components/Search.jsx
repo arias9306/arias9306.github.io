@@ -1,40 +1,24 @@
 import { createSignal } from 'solid-js';
-import _ from 'lodash';
 import { dealLabel } from '../utils/dealLabel.ts';
 import { formatDate } from '../utils/formatDate.ts';
+import { splitByMatch } from '../utils/splitByMatch.ts';
 import { t } from '../i18n/utils.ts';
 
 export function Search(props) {
   const [inputVal, setInputVal] = createSignal('');
-  const [resultPosts, setResultPosts] = createSignal([]);
 
-  const handleChange = (e) => {
-    setInputVal(e.target.value);
-    if (e.target.value === '') {
-      setResultPosts([]);
-    } else {
-      let filterBlogs = props.posts.filter(
-        (post) =>
-          _.toString(post.data.title).toLowerCase().includes(inputVal().toLowerCase()) ||
-          _.toString(post.data.description).toLowerCase().includes(inputVal().toLowerCase()),
-      );
-      let cloneBlogs = _.cloneDeep(filterBlogs);
-      const reg = new RegExp(e.target.value, 'gi');
-      cloneBlogs.forEach((blog) => {
-        blog.data.title = blog.data.title.replace(reg, (match) => {
-          return `<span class="text-skin-active font-bold">${match}</span>`;
-        });
-        if (blog.data.description) {
-          blog.data.description = blog.data.description.replace(reg, (match) => {
-            return `<span class="text-skin-active font-bold">${match}</span>`;
-          });
-        } else {
-          blog.data.description = '';
-        }
-      });
-      setResultPosts(cloneBlogs);
-    }
+  const resultPosts = () => {
+    const query = inputVal().toLowerCase();
+    if (!query) return [];
+    return props.posts.filter(({ data }) =>
+      [data.title, data.description].some((text) => text?.toLowerCase().includes(query)),
+    );
   };
+
+  const highlight = (text) =>
+    splitByMatch(text ?? '', inputVal()).map((part, index) =>
+      index % 2 ? <span class="text-skin-active font-bold">{part}</span> : part,
+    );
 
   return (
     <div>
@@ -49,7 +33,7 @@ export function Search(props) {
           type="text"
           name="search"
           value={inputVal()}
-          onInput={handleChange}
+          onInput={(e) => setInputVal(e.target.value)}
           autofocus
         />
       </label>
@@ -68,8 +52,9 @@ export function Search(props) {
             <a
               class="text-xl underline-offset-4 decoration-skin-base decoration-wavy hover:underline hover:decoration-sky-500 font-bold"
               href={'/' + post.collection + '/' + post.id}
-              innerHTML={post.data.title}
-            ></a>
+            >
+              {highlight(post.data.title)}
+            </a>
             <div class="flex items-center">
               {post.data.date ? (
                 <div class="flex items-center cursor-pointer">
@@ -98,7 +83,7 @@ export function Search(props) {
                 </div>
               ))}
             </div>
-            <p class="break-all mb-4" innerHTML={post.data.description}></p>
+            <p class="break-all mb-4">{highlight(post.data.description)}</p>
           </>
         ))}
       </div>

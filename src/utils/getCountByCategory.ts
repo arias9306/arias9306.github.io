@@ -1,21 +1,13 @@
-import _ from 'lodash';
 import { dealLabel } from './dealLabel';
 
 const getCountByCategory = (posts) => {
-  let category: string[] = [];
-  const filteredPosts = posts.filter(({ data }) => {
-    return import.meta.env.PROD ? !data.draft : true;
-  });
-  filteredPosts.forEach((post) => {
-    category = _.compact([...category, ..._.flattenDeep(dealLabel(post.data.category))]);
-  });
-  let result = _.countBy(category);
-  if (result['uncategorized']) {
-    let num = result['uncategorized'];
-    delete result['uncategorized'];
-    result['uncategorized'] = num;
+  const result: Record<string, number> = {};
+  for (const category of posts.flatMap((post) => dealLabel(post.data.category)).filter(Boolean)) {
+    result[category] = (result[category] ?? 0) + 1;
   }
-  return result;
+  // keep "uncategorized" at the end of the list
+  const { uncategorized, ...rest } = result;
+  return uncategorized ? { ...rest, uncategorized } : rest;
 };
 
 export default getCountByCategory;

@@ -1,13 +1,13 @@
 ---
+import { t } from '../i18n/utils';
 ---
 
 <button
   type="button"
   id="theme-btn"
   class="header-btn"
-  title="Toggles light & dark"
-  aria-label="auto"
-  aria-live="polite"
+  title={t('header.toggleTheme')}
+  aria-label={t('header.toggleTheme')}
 >
   <i id="moon-icon" class="ri-sun-line" />
   <i id="sun-icon" class="ri-moon-line" />

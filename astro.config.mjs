@@ -18,10 +18,7 @@ function customRehypeLazyLoadImage() {
   return function (tree) {
     visit(tree, function (node) {
       if (node.tagName === 'img') {
-        node.properties['data-src'] = node.properties.src;
-        node.properties.src = '/spinner.gif';
-        node.properties['data-alt'] = node.properties.alt;
-        node.properties.alt = 'default';
+        node.properties.loading = 'lazy';
       }
     });
   };
@@ -30,15 +27,17 @@ function customRehypeLazyLoadImage() {
 export default defineConfig({
   site: 'https://arias9306.github.io/',
   compressHTML: true,
+  redirects: { '/archive': '/archive/1' },
   integrations: [
-    sitemap(),
+    // /blog/1/ repeats the home page
+    sitemap({ filter: (page) => !page.endsWith('/blog/1/') }),
     solid(),
     expressiveCode({
       plugins: [pluginLineNumbers(), pluginCollapsibleSections()],
       themes: ['github-dark', 'github-light'],
       styleOverrides: {
-        codeFontFamily: 'jetbrains-mono',
-        uiFontFamily: 'jetbrains-mono',
+        codeFontFamily: 'jetbrains-mono, monospace',
+        uiFontFamily: 'jetbrains-mono, monospace',
       },
       themeCssSelector: (theme) => `[data-theme="${theme.type}"]`,
     }),
