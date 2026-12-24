@@ -1,21 +1,29 @@
 ---
+import { t } from '../i18n/utils';
 ---
 
-<button type="button" id="aside-btn" class="header-btn" title="Open Aside Bar" aria-label="auto" aria-live="polite">
+<button
+  type="button"
+  id="aside-btn"
+  class="header-btn"
+  title={t('header.openSidebar')}
+  aria-label={t('header.openSidebar')}
+  aria-expanded="false"
+  aria-controls="personal-info"
+>
   <i class="ri-user-line" />
 </button>
 <button
   type="button"
   id="aside-close-btn"
   class="header-btn hidden"
-  title="Close Aside Bar"
-  aria-label="auto"
-  aria-live="polite"
+  title={t('header.closeSidebar')}
+  aria-label={t('header.closeSidebar')}
+  aria-expanded="true"
+  aria-controls="personal-info"
 >
   <i class="ri-close-fill" />
 </button>
-
-<div id="blog-aside" class="absolute top-16 bg-skin-fill right-0 blog-aside hidden"></div>
 
 <script>
   let showAsideBtn = document.getElementById('aside-btn');
@@ -34,10 +42,12 @@
     showAsideBtn.classList.toggle('hidden');
     closeAsideBtn.classList.toggle('hidden');
     personalInfo.classList.toggle('hidden');
+    closeAsideBtn.focus();
   });
   closeAsideBtn.addEventListener('click', () => {
     closeAsideBtn.classList.toggle('hidden');
     personalInfo.classList.toggle('hidden');
     showAsideBtn.classList.toggle('hidden');
+    showAsideBtn.focus();
   });
 </script>

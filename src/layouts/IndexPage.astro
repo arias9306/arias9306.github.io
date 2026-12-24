@@ -4,15 +4,13 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Profile from '../components/Profile.astro';
 import BlogAside from '../components/BlogAside.astro';
-import Comment from '../components/Comment.astro';
-import Donate from '../components/Donate.astro';
-import { donate, comment, config } from '../consts';
+import { config } from '../consts';
 
-const { frontmatter = { comment: false, donate: false }, title, description } = Astro.props;
+const { title, description, canonical } = Astro.props;
 ---
 
 <html lang={config.lang}>
-  <BaseHead title={title} description={description} />
+  <BaseHead title={title} description={description} canonical={canonical} />
 
   <body class="bg-skin-secondary relative">
     <Header />
@@ -20,8 +18,6 @@ const { frontmatter = { comment: false, donate: false }, title, description } = 
       <div class="grid grid-cols-4 gap-8">
         <div class="col-span-4 xl:col-span-3 space-y-6">
           <slot />
-          {donate.enable && frontmatter.donate && <Donate />}
-          {comment.enable && frontmatter.comment && <Comment />}
         </div>
         <div>
           <div class="hidden xl:block space-y-6">
@@ -33,9 +29,4 @@ const { frontmatter = { comment: false, donate: false }, title, description } = 
       <Footer />
     </main>
   </body>
-  <script>
-    document.body.querySelectorAll('a').forEach((item) => {
-      item.setAttribute('rel', 'nofollow noreferrer');
-    });
-  </script>
 </html>

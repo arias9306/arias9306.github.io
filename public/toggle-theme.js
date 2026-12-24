@@ -1,56 +1,23 @@
-const primaryColorScheme = 'dark'; // "light" | "dark"
+// Runs in <head>, before the first paint, so the page does not flash the wrong theme.
+let themeValue = localStorage.getItem('theme') || 'dark';
 
-// Get theme data from local storage
-const currentTheme = localStorage.getItem('theme');
-
-function getPreferTheme() {
-  // return theme value in local storage if it is set
-  if (currentTheme) return currentTheme;
-
-  // return primary color scheme if it is set
-  if (primaryColorScheme) return primaryColorScheme;
-
-  // return user device's prefer color scheme
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', themeValue);
 }
 
-let themeValue = getPreferTheme();
+applyTheme();
 
-function setPreference() {
-  localStorage.setItem('theme', themeValue);
-  reflectPreference();
-}
-
-function reflectPreference() {
-  document.firstElementChild.setAttribute('data-theme', themeValue);
-
-  document.querySelector('#theme-btn')?.setAttribute('aria-label', themeValue);
-}
-
-// set early so no page flashes / CSS is made aware
-reflectPreference();
-
-function init() {
-  // set on load so screen readers can get the latest value on the button
-  reflectPreference();
-
-  // now this script can find and listen for clicks on the control
+document.addEventListener('DOMContentLoaded', () => {
   document.querySelector('#theme-btn')?.addEventListener('click', () => {
     themeValue = themeValue === 'light' ? 'dark' : 'light';
-    setPreference();
+    localStorage.setItem('theme', themeValue);
+    applyTheme();
   });
-  document.querySelector('#theme-btn-mobile')?.addEventListener('click', () => {
-    themeValue = themeValue === 'light' ? 'dark' : 'light';
-    setPreference();
-  });
-}
+});
 
-window.onload = () => {
-  init();
-};
-
-// sync with system changes
+// Follow system changes only until the visitor picks a theme.
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ({ matches: isDark }) => {
+  if (localStorage.getItem('theme')) return;
   themeValue = isDark ? 'dark' : 'light';
-  setPreference();
+  applyTheme();
 });

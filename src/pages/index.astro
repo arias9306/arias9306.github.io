@@ -5,19 +5,16 @@ import { getCollectionByName } from '../utils/getCollectionByName';
 import { orderBySticky } from '../utils/orderBySticky';
 import { site } from '../consts';
 import Pagination from '../components/Pagination.astro';
-import _ from 'lodash';
 
 let currentPage = 1;
 let blogs = await getCollectionByName('blog');
-let totalPage = _.ceil(_.divide(blogs.length, site.postPageSize));
+let totalPage = Math.ceil(blogs.length / site.postPageSize);
 
-let sortedPosts = await orderBySticky(blogs);
-if (sortedPosts.length > site.postPageSize) {
-  sortedPosts = sortedPosts.splice(0, site.postPageSize);
-}
+let sortedPosts = orderBySticky(blogs).slice(0, site.postPageSize);
 ---
 
 <IndexPage>
+  <h1 class="sr-only">{site.title}</h1>
   {sortedPosts.map((blog) => (
     <PostView blog={blog} />
   ))}

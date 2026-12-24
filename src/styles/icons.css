@@ -1,0 +1,151 @@
+/* Only the Remix icons the site uses. To add one, point its class at the SVG in the remixicon package. */
+@layer base {
+  [class^='ri-'],
+  [class*=' ri-'] {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  /* An em space, so the icon takes a line of text and link underlines run below it. */
+  [class^='ri-']::before,
+  [class*=' ri-']::before {
+    content: '\2003';
+  }
+
+  [class^='ri-']::after,
+  [class*=' ri-']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    mask: center / 1em no-repeat;
+  }
+}
+
+.ri-apps-2-line::after {
+  mask-image: url('remixicon/icons/System/apps-2-line.svg');
+}
+
+.ri-archive-line::after {
+  mask-image: url('remixicon/icons/Business/archive-line.svg');
+}
+
+.ri-arrow-down-s-line::after {
+  mask-image: url('remixicon/icons/Arrows/arrow-down-s-line.svg');
+}
+
+.ri-arrow-left-line::after {
+  mask-image: url('remixicon/icons/Arrows/arrow-left-line.svg');
+}
+
+.ri-arrow-left-s-fill::after {
+  mask-image: url('remixicon/icons/Arrows/arrow-left-s-fill.svg');
+}
+
+.ri-arrow-right-s-fill::after {
+  mask-image: url('remixicon/icons/Arrows/arrow-right-s-fill.svg');
+}
+
+.ri-arrow-up-line::after {
+  mask-image: url('remixicon/icons/Arrows/arrow-up-line.svg');
+}
+
+.ri-calendar-2-fill::after {
+  mask-image: url('remixicon/icons/Business/calendar-2-fill.svg');
+}
+
+.ri-calendar-check-fill::after {
+  mask-image: url('remixicon/icons/Business/calendar-check-fill.svg');
+}
+
+.ri-close-fill::after {
+  mask-image: url('remixicon/icons/System/close-fill.svg');
+}
+
+.ri-copyright-line::after {
+  mask-image: url('remixicon/icons/Business/copyright-line.svg');
+}
+
+.ri-draft-line::after {
+  mask-image: url('remixicon/icons/Document/draft-line.svg');
+}
+
+.ri-external-link-line::after {
+  mask-image: url('remixicon/icons/System/external-link-line.svg');
+}
+
+.ri-file-line::after {
+  mask-image: url('remixicon/icons/Document/file-line.svg');
+}
+
+.ri-folder-2-fill::after {
+  mask-image: url('remixicon/icons/Document/folder-2-fill.svg');
+}
+
+.ri-folder-3-line::after {
+  mask-image: url('remixicon/icons/Document/folder-3-line.svg');
+}
+
+.ri-folder-line::after {
+  mask-image: url('remixicon/icons/Document/folder-line.svg');
+}
+
+.ri-git-pr-draft-line::after {
+  mask-image: url('remixicon/icons/Development/git-pr-draft-line.svg');
+}
+
+.ri-github-fill::after {
+  mask-image: url('remixicon/icons/Logos/github-fill.svg');
+}
+
+.ri-hourglass-fill::after {
+  mask-image: url('remixicon/icons/System/hourglass-fill.svg');
+}
+
+.ri-list-check::after {
+  mask-image: url('remixicon/icons/Editor/list-check.svg');
+}
+
+.ri-menu-fill::after {
+  mask-image: url('remixicon/icons/System/menu-fill.svg');
+}
+
+.ri-moon-line::after {
+  mask-image: url('remixicon/icons/Weather/moon-line.svg');
+}
+
+.ri-price-tag-3-fill::after {
+  mask-image: url('remixicon/icons/Finance/price-tag-3-fill.svg');
+}
+
+.ri-price-tag-3-line::after {
+  mask-image: url('remixicon/icons/Finance/price-tag-3-line.svg');
+}
+
+.ri-search-line::after {
+  mask-image: url('remixicon/icons/System/search-line.svg');
+}
+
+.ri-skip-left-line::after {
+  mask-image: url('remixicon/icons/Arrows/skip-left-line.svg');
+}
+
+.ri-skip-right-line::after {
+  mask-image: url('remixicon/icons/Arrows/skip-right-line.svg');
+}
+
+.ri-sun-line::after {
+  mask-image: url('remixicon/icons/Weather/sun-line.svg');
+}
+
+.ri-user-line::after {
+  mask-image: url('remixicon/icons/User & Faces/user-line.svg');
+}
+
+.ri-git-fork-line::after {
+  mask-image: url('remixicon/icons/Development/git-fork-line.svg');
+}
+
+.ri-star-line::after {
+  mask-image: url('remixicon/icons/System/star-line.svg');
+}

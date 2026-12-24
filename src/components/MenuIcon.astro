@@ -1,10 +1,27 @@
 ---
+import { t } from '../i18n/utils';
 ---
 
-<button type="button" id="menu-icon" class="header-btn" title="Menu">
+<button
+  type="button"
+  id="menu-icon"
+  class="header-btn"
+  title={t('header.openMenu')}
+  aria-label={t('header.openMenu')}
+  aria-expanded="false"
+  aria-controls="mobile-menu"
+>
   <i class="ri-menu-fill" />
 </button>
-<button type="button" id="menu-icon-close" class="header-btn hidden" title="Menu">
+<button
+  type="button"
+  id="menu-icon-close"
+  class="header-btn hidden"
+  title={t('header.closeMenu')}
+  aria-label={t('header.closeMenu')}
+  aria-expanded="true"
+  aria-controls="mobile-menu"
+>
   <i class="ri-close-fill"></i>
 </button>
 
@@ -24,11 +41,12 @@
     menuIcon.classList.toggle('hidden');
     menuCloseIcon.classList.toggle('hidden');
     menu.classList.toggle('hidden');
-    // 给背景添加蒙版
+    menuCloseIcon.focus();
   });
   menuCloseIcon.addEventListener('click', () => {
     menuCloseIcon.classList.toggle('hidden');
     menu.classList.toggle('hidden');
     menuIcon.classList.toggle('hidden');
+    menuIcon.focus();
   });
 </script>

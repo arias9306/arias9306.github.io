@@ -11,22 +11,10 @@ const blog = defineCollection({
     tags: z.array(z.string()).or(z.string()).optional().nullable(),
     category: z.array(z.string()).or(z.string()).default('uncategorized').nullable(),
     sticky: z.number().default(0).nullable(),
-    mathjax: z.boolean().default(false).nullable(),
     mermaid: z.boolean().default(false).nullable(),
     draft: z.boolean().default(false).nullable(),
     toc: z.boolean().default(true).nullable(),
-    donate: z.boolean().default(true).nullable(),
-    comment: z.boolean().default(true).nullable(),
   }),
 });
 
-const feed = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/feed' }),
-  schema: z.object({
-    date: z.date().or(z.string()).optional().nullable(),
-    donate: z.boolean().default(true),
-    comment: z.boolean().default(true),
-  }),
-});
-
-export const collections = { blog, feed };
+export const collections = { blog };

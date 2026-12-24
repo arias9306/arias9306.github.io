@@ -1,6 +1,5 @@
 @import url('./github-markdown.css');
 
-@import 'remixicon/fonts/remixicon.css';
 @import 'tocbot/dist/tocbot.css';
 @import 'remark-aside.css';
 @import 'tailwindcss';
@@ -79,7 +78,16 @@
 
 @font-face {
   font-family: 'jetbrains-mono';
+  src: url('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2');
+  font-display: swap;
+}
+
+/* Arrows and box drawing are not in the latin file: only pages that use them load this one. */
+@font-face {
+  font-family: 'jetbrains-mono';
   src: url('./JetBrainsMono-Regular.ttf');
+  font-display: swap;
+  unicode-range: U+2190-25FF;
 }
 
 /**
@@ -162,35 +170,12 @@ menu {
     @apply flex items-center w-full border-b mb-2;
   }
 
-  /* 侧边最近评论列表样式 */
-  .waline-comment-content {
-    @apply flex items-center w-full mb-2;
-    border-bottom: 1px solid rgba(var(--color-text), 0.3);
-  }
-
-  .waline-comment-author {
-    @apply text-end mb-1 break-words hover:text-skin-active;
-  }
-
   a {
     @apply cursor-pointer;
   }
 
   .menu-icon {
     @apply text-xl mr-2;
-  }
-
-  /* markdown内容图片样式 */
-  .image-cols-2 {
-    @apply grid gap-4 grid-cols-2 my-2;
-  }
-
-  .image-cols-3 {
-    @apply grid gap-4 grid-cols-3 my-2;
-  }
-
-  .image-cols-4 {
-    @apply grid gap-4 grid-cols-4 my-2;
   }
 }
 
@@ -243,17 +228,6 @@ ol,
 div,
 a {
   line-height: 26px;
-}
-
-/* 修改waline评论侧边栏样式 */
-.waline-comment-content-author {
-  text-align: end;
-  margin-bottom: 6px;
-}
-
-.wl-emoji {
-  height: 24px;
-  display: inline-block;
 }
 
 /*  网站列表样式清空 */
@@ -342,9 +316,4 @@ menu {
 
 .expressive-code {
   margin: 1rem 0;
-}
-
-/* fix mathjax style */
-.MathJax {
-  text-align: left !important;
 }

@@ -1,8 +1,9 @@
 ---
 import IndexPage from 'src/layouts/IndexPage.astro';
+import { t } from '../i18n/utils';
 ---
 
-<IndexPage>
+<IndexPage title={t('404.title')} description={t('404.message')}>
   <div>404</div>
-  <div>Oops,This Page Could Not Be Found!</div>
+  <h1>{t('404.message')}</h1>
 </IndexPage>

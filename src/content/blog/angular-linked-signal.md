@@ -9,7 +9,7 @@ category: Angular
 A `linkedSignal` is a type of signal that stays connected to another value. Unlike a regular `signal`, which might become outdated when its dependencies change, `linkedSignal` always updates itself when needed.
 
 :::note
-[`linkedSignal`](https://angular.dev/guide/signals/linked-signal) is still in [developer preview](https://angular.dev/reference/releases#developer-preview). This means it might change before it becomes a stable feature.
+[`linkedSignal`](https://angular.dev/guide/signals/linked-signal) was introduced in Angular v19 and is stable since v20.
 :::
 
 ### Why Use `linkedSignal`?
@@ -39,7 +39,7 @@ export class CharacterCreator {
   }
 
   removeWarriorClass() {
-    this.availableClasses.set(['Mage', 'Rogue')
+    this.availableClasses.set(['Mage', 'Rogue']);
   }
 }
 ```
@@ -70,7 +70,7 @@ export class CharacterCreator {
   }
 
   removeWarriorClass() {
-    this.availableClasses.set(['Mage', 'Rogue')
+    this.availableClasses.set(['Mage', 'Rogue']);
   }
 }
 ```
@@ -117,7 +117,7 @@ For example, in an **NPC editor**, we may consider an NPC the same if their ID s
 ```typescript
 const activeNPC = signal({ id: 1, name: 'Eldrin', role: 'Merchant' });
 
-const npcBackup = linkedSignal(() => this.activeNPC(), {
+const npcBackup = linkedSignal(() => activeNPC(), {
   equal: (a, b) => a.id === b.id,
 });
 ```

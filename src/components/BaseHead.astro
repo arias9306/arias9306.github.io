@@ -1,16 +1,17 @@
 ---
 import '../styles/index.css';
+import '../styles/icons.css';
 import { site, config } from '../consts';
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-
 const {
-  mathjax = false,
   mermaid = false,
   title = site.title,
   description = site.description,
   image = site.ogImage,
   type = 'website',
+  canonical = Astro.url.pathname,
 } = Astro.props;
+
+const canonicalURL = new URL(canonical, Astro.site);
 
 const ogImageURL = new URL(image, Astro.site?.href).href;
 ---
@@ -54,26 +55,18 @@ const ogImageURL = new URL(image, Astro.site?.href).href;
   <meta name="theme-color" content="#ffffff" />
 
   <link rel="sitemap" href="/sitemap-0.xml" />
+  <link rel="alternate" type="application/rss+xml" title={site.title} href="/rss.xml" />
   <title>{title === site.title ? site.title : `${title} | ${site.title}`}</title>
   <script is:inline src="/toggle-theme.js"></script>
-  <script type="text/x-mathjax-config">
-    MathJax.Hub.Config({
-      tex2jax: {
-        inlineMath: [['\\(', '\\)']],
-      },
-    });
-  </script>
-  {mathjax && (
+  {mermaid && (
     <script
+      is:inline
       async
-      type="text/javascript"
-      src="https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"
+      src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js"
+      integrity="sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Qi5Bg9o3zKwW2"
+      crossorigin="anonymous"
     ></script>
   )}
-  {mermaid && (
-    <script async type="text/javascript" src="https://cdn.bootcdn.net/ajax/libs/mermaid/10.9.0/mermaid.min.js"></script>
-  )}
-  {config.busuanzi && <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>}
   <!-- Google tag (gtag.js) -->
   {config.ga && (
     <>
