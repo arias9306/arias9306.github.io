@@ -1,0 +1,99 @@
+/* Animated SVG diagrams for posts. Each post only adds its own @keyframes. */
+.markdown-body .diagram {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--color-border-default);
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: jetbrains-mono, monospace;
+  font-size: 13px;
+  --d-ok: #2f8f46;
+  --d-bad: #cf222e;
+  --d-warn: #9a6700;
+}
+
+html[data-theme='dark'] .diagram svg {
+  --d-ok: #7ee787;
+  --d-bad: #ff8f87;
+  --d-warn: #f2cc60;
+}
+
+.diagram text {
+  fill: var(--color-fg-default);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.diagram .box {
+  fill: var(--color-neutral-muted);
+  stroke: var(--color-fg-muted);
+  stroke-width: 1.5;
+}
+
+.diagram .wire {
+  fill: none;
+  stroke: var(--color-fg-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.diagram .token {
+  fill: var(--color-accent-fg);
+}
+
+/* after .token and text, so they can be combined: class="token ok" */
+.diagram .ok {
+  fill: var(--d-ok);
+}
+.diagram .bad {
+  fill: var(--d-bad);
+}
+.diagram .warn {
+  fill: var(--d-warn);
+}
+
+.diagram figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--color-fg-muted);
+}
+
+.diagram label {
+  display: block;
+  width: fit-content;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.diagram:has(input:checked) svg * {
+  animation-play-state: paused !important;
+}
+
+/* Wide diagrams scroll sideways on a phone, so their text stays readable. */
+@media (max-width: 600px) {
+  .markdown-body .diagram {
+    padding: 0.5rem;
+    overflow-x: auto;
+  }
+  .diagram svg:is([viewBox^='0 0 56'], [viewBox^='0 0 60']) {
+    width: 480px;
+  }
+  .diagram :is(figcaption, label) {
+    position: sticky;
+    left: 0;
+  }
+}
+
+/* The diagram must make sense without motion: this shows its base state. */
+@media (prefers-reduced-motion: reduce) {
+  .diagram svg * {
+    animation: none !important;
+  }
+  .diagram label {
+    display: none;
+  }
+}
