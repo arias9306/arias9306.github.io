@@ -1,5 +1,5 @@
 ---
-date: 2026-12-24
+date: 2026-12-29
 title: 'AG-UI: Connecting AI Agents to Your Frontend'
 description: A practical introduction to AG-UI, the open protocol that connects AI agents to user interfaces through a stream of events, with a small server, a small client, shared state and human approvals.
 tags: ['ai', 'ag-ui', 'agents', 'typescript']
@@ -10,7 +10,7 @@ AG-UI (Agent-User Interaction Protocol) is an open protocol that defines how an 
 
 A normal request and response is not enough for an agent. It can run for minutes, stream text, call tools, change data that the user is looking at, and stop to ask for permission. Every agent framework has its own format for all of that, so without a common protocol you write a new adapter for each one. With AG-UI, the frontend only has to understand one set of events.
 
-The examples in this post use version 1.0 of the protocol and the `1.0.8` packages. 1.0 was released in September 2026 and is the first version with a formal [specification](https://docs.ag-ui.com/spec/1.0/index), so be careful with older tutorials written for `0.0.x`.
+The examples in this post use version 1.0 of the protocol and the `1.0.8` packages. 1.0 was released in September 2026 and is the first version with a formal [specification](https://docs.ag-ui.com/spec/1.0/index).
 
 ## Where It Fits
 
@@ -427,6 +427,6 @@ If you use a framework, check how it supports interrupts. For example, the LangG
 
 ## Conclusion
 
-AG-UI is a small idea: one request in, a stream of typed events out. Because the frontend only knows about the events, you can change the framework behind the agent without rewriting the UI.
+We built an agent that streams text, updates a shopping list, and waits for the user before it places an order. The client never needed to know how the agent works inside, it only reacts to events. That is the main reason to use AG-UI: you can replace our scripted agent with a real one, built with any framework that supports the protocol, and keep the same frontend.
 
-A good next step is the [AG-UI Dojo](https://dojo.ag-ui.com), where you can try each feature with different agent frameworks.
+To see more features in action, try the [AG-UI Dojo](https://dojo.ag-ui.com), which has examples for different agent frameworks.
