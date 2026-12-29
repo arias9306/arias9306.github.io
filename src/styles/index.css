@@ -248,6 +248,47 @@ menu {
   list-style: decimal;
 }
 
+/* Tables: row dividers and a tinted header instead of GitHub's grid and stripes */
+.markdown-body .table-wrapper {
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+
+.markdown-body .table-wrapper table {
+  display: table;
+  width: 100%;
+  max-width: none;
+  margin-bottom: 0;
+}
+
+.markdown-body table tr,
+.markdown-body table tr:nth-child(2n) {
+  background-color: transparent;
+  border-top: 0;
+}
+
+.markdown-body table th,
+.markdown-body table td {
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 1px solid rgba(var(--color-text), 0.15);
+  vertical-align: top;
+}
+
+.markdown-body table th {
+  background-color: rgba(var(--color-text), 0.06);
+  border-bottom: 2px solid rgb(var(--color-border));
+}
+
+/* Columns aligned in the markdown (|---:|) keep their alignment */
+.markdown-body table th:not([align]) {
+  text-align: left;
+}
+
+.markdown-body table tbody tr:hover {
+  background-color: rgba(var(--color-text), 0.04);
+}
+
 .markdown-body img {
   /* 修改图片居中 */
   /* margin: 0 auto; */
